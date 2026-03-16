@@ -52,6 +52,11 @@ interface ProviderEntry {
   generate: (prompt: string, apiKey: string) => Promise<GeneratedPost>
 }
 
+const runtime = globalThis as unknown as {
+  console: { log: (...args: unknown[]) => void; error: (...args: unknown[]) => void }
+  process: { env: Record<string, string | undefined> }
+}
+
 const providers: ProviderEntry[] = [
   { name: 'gemini', envVar: 'GEMINI_API_KEY', generate: generateWithGemini },
   { name: 'groq', envVar: 'GROQ_API_KEY', generate: generateWithGroq },
@@ -69,9 +74,9 @@ export const generateText = async (options: GenerateOptions): Promise<GeneratedP
   const prompt = buildPrompt(options.category, categoryConfig.prompt_focus, options.existingTitles)
 
   if (options.dryRun) {
-    console.log(`\n[DRY RUN] 카테고리: ${options.category}`)
-    console.log(`[DRY RUN] 프롬프트 (${prompt.length}자):\n`)
-    console.log(prompt)
+    runtime.console.log(`\n[DRY RUN] 카테고리: ${options.category}`)
+    runtime.console.log(`[DRY RUN] 프롬프트 (${prompt.length}자):\n`)
+    runtime.console.log(prompt)
 
     return {
       title: `[DRY RUN] ${categoryConfig.label} 샘플 제목입니다`,
@@ -86,21 +91,21 @@ export const generateText = async (options: GenerateOptions): Promise<GeneratedP
   const errors: string[] = []
 
   for (const provider of providers) {
-    const apiKey = process.env[provider.envVar]
+    const apiKey = runtime.process.env[provider.envVar]
 
     if (!apiKey) {
-      console.log(`[SKIP] ${provider.name}: ${provider.envVar} 환경변수 없음`)
+      runtime.console.log(`[SKIP] ${provider.name}: ${provider.envVar} 환경변수 없음`)
       continue
     }
 
     try {
-      console.log(`[AI] ${provider.name}로 생성 시도...`)
+      runtime.console.log(`[AI] ${provider.name}로 생성 시도...`)
       const result = await provider.generate(prompt, apiKey)
-      console.log(`[AI] ${provider.name} 성공: "${result.title}"`)
+      runtime.console.log(`[AI] ${provider.name} 성공: "${result.title}"`)
       return result
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error)
-      console.error(`[AI] ${provider.name} 실패: ${message}`)
+      runtime.console.error(`[AI] ${provider.name} 실패: ${message}`)
       errors.push(`${provider.name}: ${message}`)
     }
   }

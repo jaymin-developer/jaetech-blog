@@ -2,11 +2,28 @@ import type { GeneratedPost } from '../../types.js'
 
 const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-lite:generateContent'
 
+interface HttpResponse {
+  ok: boolean
+  status: number
+  text: () => Promise<string>
+  json: () => Promise<unknown>
+}
+
+interface HttpRequestInit {
+  method: string
+  headers: Record<string, string>
+  body: string
+}
+
+const fetchApi = (globalThis as unknown as {
+  fetch: (input: string, init: HttpRequestInit) => Promise<HttpResponse>
+}).fetch
+
 export const generateWithGemini = async (
   prompt: string,
   apiKey: string,
 ): Promise<GeneratedPost> => {
-  const response = await fetch(`${GEMINI_ENDPOINT}?key=${apiKey}`, {
+  const response = await fetchApi(`${GEMINI_ENDPOINT}?key=${apiKey}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({

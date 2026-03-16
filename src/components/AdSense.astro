@@ -1,0 +1,13 @@
+---
+// AdSense 환경변수 기반 조건부 로딩
+const adSenseId = import.meta.env.PUBLIC_ADSENSE_ID
+---
+
+{adSenseId && (
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+    data-ad-client={adSenseId}
+    crossorigin="anonymous"
+  ></script>
+)}

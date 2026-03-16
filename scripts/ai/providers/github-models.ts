@@ -2,11 +2,28 @@ import type { GeneratedPost } from '../../types.js'
 
 const GITHUB_MODELS_ENDPOINT = 'https://models.inference.ai.azure.com/chat/completions'
 
+interface HttpResponse {
+  ok: boolean
+  status: number
+  text: () => Promise<string>
+  json: () => Promise<unknown>
+}
+
+interface HttpRequestInit {
+  method: string
+  headers: Record<string, string>
+  body: string
+}
+
+const fetchApi = (globalThis as unknown as {
+  fetch: (input: string, init: HttpRequestInit) => Promise<HttpResponse>
+}).fetch
+
 export const generateWithGitHubModels = async (
   prompt: string,
   apiKey: string,
 ): Promise<GeneratedPost> => {
-  const response = await fetch(GITHUB_MODELS_ENDPOINT, {
+  const response = await fetchApi(GITHUB_MODELS_ENDPOINT, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

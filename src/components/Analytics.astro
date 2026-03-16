@@ -1,0 +1,21 @@
+---
+// GA4 + Search Console 환경변수 기반 조건부 로딩
+const ga4Id = import.meta.env.PUBLIC_GA4_ID
+const searchConsoleId = import.meta.env.PUBLIC_SEARCH_CONSOLE_ID
+---
+
+{searchConsoleId && (
+  <meta name="google-site-verification" content={searchConsoleId} />
+)}
+
+{ga4Id && (
+  <>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
+    <script define:vars={{ ga4Id }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', ga4Id);
+    </script>
+  </>
+)}

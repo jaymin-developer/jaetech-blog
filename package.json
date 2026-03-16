@@ -12,15 +12,19 @@
     "astro": "astro",
     "check": "astro check",
     "generate": "tsx scripts/generate-posts.ts",
-    "test:pipeline": "tsx scripts/test-pipeline.ts"
+    "test:pipeline": "tsx scripts/test-pipeline.ts",
+    "test:pipeline:api": "tsx scripts/test-pipeline.ts --with-api"
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.17",
+    "@astrojs/sitemap": "^3.7.1",
     "astro": "^6.0.5",
     "js-yaml": "^4.1.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.8",
     "@types/js-yaml": "^4.0.9",
+    "@types/node": "^25.5.0",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"
   }

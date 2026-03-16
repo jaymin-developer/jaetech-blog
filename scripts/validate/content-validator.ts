@@ -172,9 +172,9 @@ export const getExistingTitles = async (contentDir: string): Promise<string[]> =
   const { join } = await import('path')
 
   try {
-    const files = readdirSync(contentDir).filter((f) => f.endsWith('.md'))
+    const files = readdirSync(contentDir).filter((f: string) => f.endsWith('.md'))
     return files
-      .map((file) => {
+      .map((file: string) => {
         const content = readFileSync(join(contentDir, file), 'utf8')
         const match = content.match(/^title:\s*"?(.+?)"?\s*$/m)
         return match?.[1] ?? ''

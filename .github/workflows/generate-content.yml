@@ -1,0 +1,107 @@
+name: Generate Daily Content
+
+on:
+  schedule:
+    - cron: '0 0 * * *'  # UTC 00:00 = KST 09:00
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (프롬프트만 출력, 실제 생성 안 함)'
+        type: boolean
+        default: false
+      category:
+        description: '특정 카테고리만 생성 (비우면 스케줄대로)'
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+env:
+  TZ: Asia/Seoul
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Set date
+        id: date
+        run: echo "TODAY=$(TZ=Asia/Seoul date +%Y-%m-%d)" >> $GITHUB_OUTPUT
+
+      - name: Generate blog posts
+        id: generate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="--dry-run"
+          fi
+          if [ -n "${{ inputs.category }}" ]; then
+            ARGS="$ARGS --category=${{ inputs.category }}"
+          fi
+          npx tsx scripts/generate-posts.ts $ARGS
+
+      - name: Create Pull Request
+        if: inputs.dry_run != 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.PAT_TOKEN }}
+          commit-message: 'content: 자동 생성 콘텐츠 (${{ steps.date.outputs.TODAY }})'
+          branch: auto-content/${{ steps.date.outputs.TODAY }}
+          title: '📝 [자동 생성] ${{ steps.date.outputs.TODAY }} 콘텐츠'
+          body: |
+            ## 자동 생성된 콘텐츠
+
+            **생성일**: ${{ steps.date.outputs.TODAY }}
+
+            ### 리뷰 체크리스트
+            - [ ] 포스트 제목이 적절한가?
+            - [ ] 내용에 사실 오류가 없는가?
+            - [ ] 이미지가 정상 표시되는가?
+            - [ ] 면책 조항이 포함되어 있는가?
+
+            > 💡 **머지 방법**: 이 페이지 하단의 초록색 **"Merge pull request"** 버튼을 클릭하세요.
+            > 머지하면 자동으로 블로그에 반영됩니다.
+          labels: auto-content
+          draft: true
+          delete-branch: true
+
+      - name: Handle errors
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npx tsx -e "
+            import { createErrorIssue } from './scripts/error-handler.js';
+            await createErrorIssue([{
+              success: false,
+              category: 'unknown',
+              error: { stage: 'ai-generation', message: 'Workflow failed - check logs', recoverable: false }
+            }]);
+          " || echo "Error handler also failed"

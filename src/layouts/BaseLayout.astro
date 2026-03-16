@@ -2,6 +2,8 @@
 import BaseHead from '../components/BaseHead.astro'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
+import Analytics from '../components/Analytics.astro'
+import AdSense from '../components/AdSense.astro'
 
 interface Props {
   title: string
@@ -26,6 +28,8 @@ const { title, description, image, canonicalUrl, type } = Astro.props
     >
       <slot name="head-scripts" slot="head-scripts" />
     </BaseHead>
+    <Analytics />
+    <AdSense />
   </head>
   <body>
     <Header />
