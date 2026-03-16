@@ -15,10 +15,12 @@
     "test:pipeline": "tsx scripts/test-pipeline.ts"
   },
   "dependencies": {
-    "astro": "^6.0.5"
+    "astro": "^6.0.5",
+    "js-yaml": "^4.1.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.8",
+    "@types/js-yaml": "^4.0.9",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"
   }

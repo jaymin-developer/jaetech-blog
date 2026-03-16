@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout title="소개" description="재테크 인사이트 블로그를 소개합니다.">
+  <div class="container page-content">
+    <h1>📈 재테크 인사이트 소개</h1>
+
+    <section>
+      <h2>블로그 소개</h2>
+      <p>재테크 인사이트는 <strong>주식, ETF, 부동산, 절약, 경제 뉴스, 세금</strong> 등 다양한 재테크 정보를 매일 업데이트하는 블로그입니다. 복잡한 경제 이슈를 누구나 이해할 수 있도록 쉽게 풀어서 전달합니다.</p>
+    </section>
+
+    <section>
+      <h2>AI 활용 안내</h2>
+      <p>본 블로그는 <strong>AI 기술을 활용</strong>하여 콘텐츠를 생성하고 있습니다. AI가 작성한 초안을 사람이 검토하고 편집하여 발행합니다. 정확한 정보 전달을 위해 노력하고 있으나, 모든 콘텐츠는 참고 자료로만 활용해 주시기 바랍니다.</p>
+    </section>
+
+    <section>
+      <h2>운영 목적</h2>
+      <ul>
+        <li>재테크 입문자를 위한 쉬운 경제 정보 제공</li>
+        <li>매일 업데이트되는 경제 뉴스 해설</li>
+        <li>실생활에 유용한 절약 및 재무관리 팁</li>
+        <li>투자 관련 기본 지식 공유</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>면책 사항</h2>
+      <p>본 블로그의 모든 콘텐츠는 <strong>정보 제공 목적</strong>으로 작성되었으며, 투자 권유가 아닙니다. 투자 결정은 본인의 판단과 책임 하에 이루어져야 합니다. 필요 시 전문 재무 상담사와 상담하시기 바랍니다.</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-content { max-width: var(--max-width); margin: 0 auto; padding: 2rem 1rem; }
+  .page-content h1 { font-size: var(--font-size-3xl); font-weight: 800; margin-bottom: 1.5rem; }
+  .page-content h2 { font-size: var(--font-size-xl); font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; }
+  .page-content p { line-height: 1.8; margin-bottom: 1rem; }
+  .page-content ul { padding-left: 1.5rem; margin-bottom: 1rem; }
+  .page-content li { margin-bottom: 0.5rem; line-height: 1.7; }
+</style>

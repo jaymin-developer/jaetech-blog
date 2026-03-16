@@ -1,0 +1,54 @@
+---
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  description: string
+  image?: string
+  canonicalUrl?: string
+  type?: 'website' | 'article'
+}
+
+const {
+  title,
+  description,
+  image = '/images/og-default.svg',
+  canonicalUrl,
+  type = 'website',
+} = Astro.props
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? ''
+const canonical = canonicalUrl ?? `${siteUrl}${Astro.url.pathname}`
+const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`
+const siteName = '재테크 인사이트'
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+
+<!-- SEO -->
+<title>{title} | {siteName}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:title" content={`${title} | ${siteName}`} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:locale" content="ko_KR" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={`${title} | ${siteName}`} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+<!-- Analytics/AdSense 슬롯 (T17에서 채움) -->
+<slot name="head-scripts" />

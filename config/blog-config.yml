@@ -1,0 +1,103 @@
+blog:
+  name: "재테크 인사이트"
+  description: "AI가 분석하는 매일의 재테크 인사이트"
+  base_url: "https://example.com"
+  language: "ko"
+  author:
+    name: "재테크 인사이트"
+    description: "재테크와 경제 트렌드를 분석합니다"
+
+categories:
+  stocks-etf:
+    label: "주식/ETF 투자"
+    unsplash_keywords:
+      - "stock market chart"
+      - "investment portfolio"
+      - "stock exchange trading"
+    default_image: "/images/defaults/stocks-etf.jpg"
+    prompt_focus: "한국 주식시장, ETF 비교 분석, 투자 전략, 배당주"
+  real-estate:
+    label: "부동산"
+    unsplash_keywords:
+      - "apartment building"
+      - "real estate property"
+      - "city skyline architecture"
+    default_image: "/images/defaults/real-estate.jpg"
+    prompt_focus: "아파트 시세, 청약 정보, 전월세, 부동산 정책"
+  saving:
+    label: "절약/재무관리"
+    unsplash_keywords:
+      - "piggy bank savings"
+      - "budget planning notebook"
+      - "personal finance calculator"
+    default_image: "/images/defaults/saving.jpg"
+    prompt_focus: "가계부, 소비 습관, 저축 전략, 적금 예금 비교"
+  economy-news:
+    label: "경제 뉴스 해설"
+    unsplash_keywords:
+      - "newspaper economy finance"
+      - "financial news graph"
+      - "global economy market"
+    default_image: "/images/defaults/economy-news.jpg"
+    prompt_focus: "경제 이슈 해설, 금리, 환율, 인플레이션, 정책 영향"
+  tax:
+    label: "세금/연말정산"
+    unsplash_keywords:
+      - "tax documents office"
+      - "calculator finance accounting"
+      - "tax filing paperwork"
+    default_image: "/images/defaults/tax.jpg"
+    prompt_focus: "연말정산, 종합소득세, 절세 전략, 세금 팁"
+  subsidy:
+    label: "지원금"
+    unsplash_keywords:
+      - "government support community"
+      - "financial aid assistance"
+      - "social welfare program"
+    default_image: "/images/defaults/subsidy.jpg"
+    prompt_focus: "정부 지원금, 청년 지원, 소상공인 지원, 복지 정책"
+
+schedule:
+  posts_per_day: 3
+  rotation:
+    monday:
+      - stocks-etf
+      - economy-news
+      - saving
+    tuesday:
+      - real-estate
+      - tax
+      - subsidy
+    wednesday:
+      - stocks-etf
+      - saving
+      - economy-news
+    thursday:
+      - real-estate
+      - subsidy
+      - tax
+    friday:
+      - stocks-etf
+      - economy-news
+      - saving
+    saturday:
+      - real-estate
+      - tax
+      - subsidy
+    sunday:
+      - stocks-etf
+      - economy-news
+      - saving
+
+generation:
+  min_length_chars: 1500
+  max_length_chars: 4000
+  tone: "informative"
+  include_disclaimer: true
+  include_faq: true
+  heading_structure: "h2-h3"
+
+images:
+  source: "unsplash"
+  width: 1200
+  height: 630

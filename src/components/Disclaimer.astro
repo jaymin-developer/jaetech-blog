@@ -1,0 +1,63 @@
+---
+// 투자 면책 조항 컴포넌트 — 모든 블로그 포스트에 자동 삽입
+---
+
+<div class="disclaimer">
+  <div class="disclaimer-icon">⚠️</div>
+  <div class="disclaimer-content">
+    <strong class="disclaimer-title">투자 면책 조항</strong>
+    <p class="disclaimer-text">
+      본 글은 투자 권유가 아닌 정보 제공 목적으로 작성되었습니다.
+      투자 결정은 본인의 판단과 책임 하에 이루어져야 하며,
+      본 블로그는 투자 손실에 대해 어떠한 책임도 지지 않습니다.
+      금융 투자에 앞서 반드시 전문가와 상담하시기 바랍니다.
+    </p>
+  </div>
+</div>
+
+<style>
+  .disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin: 2rem 0;
+    padding: 1rem 1.25rem;
+    background-color: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-left: 4px solid #f59e0b;
+    border-radius: 0.5rem;
+  }
+
+  .disclaimer-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .disclaimer-content {
+    flex: 1;
+  }
+
+  .disclaimer-title {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 0.375rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .disclaimer-text {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #78350f;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 640px) {
+    .disclaimer {
+      padding: 0.875rem 1rem;
+    }
+  }
+</style>

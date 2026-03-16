@@ -1,0 +1,37 @@
+---
+import BaseHead from '../components/BaseHead.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+
+interface Props {
+  title: string
+  description: string
+  image?: string
+  canonicalUrl?: string
+  type?: 'website' | 'article'
+}
+
+const { title, description, image, canonicalUrl, type } = Astro.props
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <BaseHead
+      title={title}
+      description={description}
+      image={image}
+      canonicalUrl={canonicalUrl}
+      type={type}
+    >
+      <slot name="head-scripts" slot="head-scripts" />
+    </BaseHead>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

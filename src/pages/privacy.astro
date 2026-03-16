@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout title="개인정보처리방침" description="재테크 인사이트의 개인정보처리방침입니다.">
+  <div class="container page-content">
+    <h1>개인정보처리방침</h1>
+    <p class="updated">최종 수정일: 2026년 3월</p>
+
+    <h2>1. 수집하는 개인정보 항목</h2>
+    <p>본 웹사이트는 서비스 제공을 위해 다음과 같은 정보를 자동으로 수집할 수 있습니다:</p>
+    <ul>
+      <li>접속 로그 (IP 주소, 접속 시간, 페이지 방문 기록)</li>
+      <li>쿠키를 통한 이용 행태 정보</li>
+      <li>브라우저 종류 및 운영체제 정보</li>
+    </ul>
+
+    <h2>2. Google Analytics</h2>
+    <p>본 웹사이트는 Google Analytics 4를 사용하여 웹사이트 트래픽을 분석합니다. Google Analytics는 쿠키를 사용하여 사용자의 웹사이트 이용 정보를 수집합니다. 수집된 정보는 Google의 개인정보 처리방침에 따라 처리됩니다.</p>
+    <p>Google Analytics 관련 정보: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a></p>
+
+    <h2>3. Google AdSense</h2>
+    <p>본 웹사이트는 Google AdSense를 통해 광고를 게재합니다. Google AdSense는 쿠키를 사용하여 사용자의 관심사에 기반한 광고를 표시합니다.</p>
+    <ul>
+      <li>광고 개인화를 원하지 않는 경우 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 비활성화할 수 있습니다.</li>
+      <li>쿠키를 비활성화하면 일부 기능이 제한될 수 있습니다.</li>
+    </ul>
+
+    <h2>4. 쿠키 사용</h2>
+    <p>본 웹사이트는 사용자 경험 개선, 트래픽 분석, 광고 게재를 위해 쿠키를 사용합니다. 브라우저 설정에서 쿠키를 관리하거나 삭제할 수 있습니다.</p>
+
+    <h2>5. 개인정보의 보유 및 이용 기간</h2>
+    <p>수집된 개인정보는 수집 목적이 달성된 후 지체 없이 파기됩니다. 다만, 관련 법령에 의해 보존이 필요한 경우 해당 기간 동안 보관됩니다.</p>
+
+    <h2>6. 이용자의 권리</h2>
+    <p>이용자는 언제든지 자신의 개인정보에 대해 열람, 정정, 삭제를 요청할 수 있습니다. 관련 문의는 아래 연락처로 보내주시기 바랍니다.</p>
+
+    <h2>7. 연락처</h2>
+    <p>개인정보 관련 문의: <a href="mailto:contact@example.com">contact@example.com</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-content { max-width: var(--max-width); margin: 0 auto; padding: 2rem 1rem; }
+  .page-content h1 { font-size: var(--font-size-3xl); font-weight: 800; margin-bottom: 0.5rem; }
+  .page-content h2 { font-size: var(--font-size-xl); font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; color: var(--color-text); }
+  .page-content p { line-height: 1.8; margin-bottom: 1rem; }
+  .page-content ul { padding-left: 1.5rem; margin-bottom: 1rem; }
+  .page-content li { margin-bottom: 0.5rem; line-height: 1.7; }
+  .updated { color: var(--color-text-light); font-size: var(--font-size-sm); }
+</style>
