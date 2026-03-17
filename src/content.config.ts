@@ -8,7 +8,7 @@ const blog = defineCollection({
     description: z.string().min(20).max(200),
     pubDate: z.coerce.date(),
     category: z.enum(['stocks-etf', 'real-estate', 'saving', 'economy-news', 'tax', 'subsidy']),
-    heroImage: z.string().url().optional(),
+    heroImage: z.string().optional(),
     heroImageAlt: z.string().optional(),
     heroImageCredit: z.string().optional(),
     tags: z.array(z.string()).default([]),

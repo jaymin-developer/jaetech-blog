@@ -1,3 +1,4 @@
+import 'dotenv/config'
 import { appendFileSync, mkdirSync, writeFileSync } from 'fs'
 import { join } from 'path'
 import { getTodayCategories, loadConfig } from '../config/loader.js'

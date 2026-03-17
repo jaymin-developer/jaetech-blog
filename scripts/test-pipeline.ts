@@ -1,3 +1,4 @@
+import 'dotenv/config'
 import { loadConfig, getTodayCategories } from '../config/loader.js'
 import type { BlogConfig } from '../config/loader.js'
 import type { CategoryId } from './types.js'

@@ -32,11 +32,11 @@ export const generateWithGroq = async (
     body: JSON.stringify({
       model: 'llama-3.3-70b-versatile',
       messages: [
-        { role: 'system', content: '당신은 한국의 재테크/경제 전문 블로거입니다. 반드시 유효한 JSON으로만 응답하세요.' },
+        { role: 'system', content: '당신은 한국의 재테크/경제 전문 블로거입니다. 반드시 유효한 JSON으로만 응답하세요. content 필드의 본문은 반드시 1,500자 이상 4,000자 이하의 한국어 마크다운으로 작성하세요. 짧은 글은 허용되지 않습니다.' },
         { role: 'user', content: prompt },
       ],
       temperature: 0.7,
-      max_tokens: 4096,
+      max_tokens: 8192,
       response_format: { type: 'json_object' },
     }),
   })
